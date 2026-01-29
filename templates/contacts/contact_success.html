@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Message Sent - PerfectPearl{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 text-center">
+            <!-- Success Icon -->
+            <div class="mb-4">
+                <div class="success-icon rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                    <i class="fas fa-check fa-2x"></i>
+                </div>
+            </div>
+            
+            <!-- Success Message -->
+            <h1 class="display-5 fw-bold mb-3">Message Sent Successfully!</h1>
+            <p class="lead text-muted mb-4">
+                Thank you for reaching out. I've received your message and will get back to you as soon as possible.
+            </p>
+            
+            <!-- Confirmation Details -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">What happens next?</h5>
+                    <ul class="list-unstyled text-start">
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Your message has been recorded in my system
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            I typically respond within 24-48 hours
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            You'll receive a confirmation email if provided
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            I'll review your inquiry and respond accordingly
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                <a href="{% url 'home' %}" class="btn btn-primary">
+                    <i class="fas fa-home me-2"></i> Back to Home
+                </a>
+                <a href="{% url 'project-list' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-code me-2"></i> Browse Projects
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-envelope me-2"></i> Send Another Message
+                </a>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="mt-5 pt-4 border-top">
+                <h6 class="text-muted mb-3">Need immediate assistance?</h6>
+                <div class="d-flex justify-content-center gap-4">
+                    <a href="mailto:imo.e.udoh@gmail.com" class="text-decoration-none">
+                        <i class="fas fa-envelope me-1"></i> Email me directly
+                    </a>
+                    <a href="https://github.com/PearlPerfect" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-github me-1"></i> Check my GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.success-icon {
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.card {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+.btn {
+    min-width: 180px;
+}
+
+@media (max-width: 768px) {
+    .btn {
+        min-width: 100%;
+    }
+}
+</style>
+{% endblock %}

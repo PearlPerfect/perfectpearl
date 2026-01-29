@@ -1,0 +1,104 @@
+<!-- templates/dashboard/experiences.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Experiences - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-2">Manage Experiences</h1>
+                    <p class="text-muted mb-0">Manage all professional experiences</p>
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Add Experience
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experiences Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom">
+                    <h5 class="mb-0">All Experiences</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dashboard table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Position</th>
+                                    <th>Company</th>
+                                    <th>Duration</th>
+                                    <th>Type</th>
+                                    <th>Created</th>
+                                    <th style="width: 100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for experience in experiences %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ experience.title }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ experience.description|truncatechars:50 }}</small>
+                                    </td>
+                                    <td>
+                                        <strong>{{ experience.company }}</strong>
+                                    </td>
+                                    <td>
+                                        <small>
+                                            {{ experience.start_date|date:"M Y" }} - 
+                                            {% if experience.currently_working %}
+                                            Present
+                                            {% else %}
+                                            {{ experience.end_date|date:"M Y" }}
+                                            {% endif %}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-secondary">
+                                            {{ experience.get_role_type_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <small>{{ experience.created_at|date:"M d, Y" }}</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="#" class="btn btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">
+                                        <i class="fas fa-briefcase fa-3x text-muted mb-3"></i>
+                                        <p class="text-muted">No experiences found</p>
+                                        <a href="#" class="btn btn-primary">
+                                            <i class="fas fa-plus me-2"></i>Add Your First Experience
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

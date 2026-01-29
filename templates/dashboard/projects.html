@@ -1,0 +1,102 @@
+<!-- templates/dashboard/projects.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Projects - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-2">Manage Projects</h1>
+                    <p class="text-muted mb-0">Manage all projects in your portfolio</p>
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Add Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom">
+                    <h5 class="mb-0">All Projects</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dashboard table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Type</th>
+                                    <th>Created</th>
+                                    <th style="width: 100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for project in projects %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ project.title }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ project.description|truncatechars:50 }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-secondary">
+                                            {{ project.get_category_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-{% if project.status == 'completed' %}success{% elif project.status == 'in-progress' %}warning{% else %}info{% endif %}">
+                                            {{ project.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <small>{{ project.get_type_display }}</small>
+                                    </td>
+                                    <td>
+                                        <small>{{ project.created_at|date:"M d, Y" }}</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'project-detail' project.slug %}" class="btn btn-outline-secondary" target="_blank">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">
+                                        <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                                        <p class="text-muted">No projects found</p>
+                                        <a href="#" class="btn btn-primary">
+                                            <i class="fas fa-plus me-2"></i>Add Your First Project
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

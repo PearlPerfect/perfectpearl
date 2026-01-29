@@ -1,0 +1,254 @@
+<!-- templates/dashboard/technologies.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Technologies - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-2">Manage Technologies</h1>
+                    <p class="text-muted mb-0">Manage all technologies in your portfolio</p>
+                </div>
+                <div class="btn-group">
+                    <a href="{% url 'dashboard-technology-create' %}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Add Technology
+                    </a>
+                    <a href="{% url 'dashboard-technology-bulk' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-upload me-2"></i>Bulk Add
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card-dashboard stat-card">
+                <div class="stat-number">{{ technologies|length }}</div>
+                <div class="stat-label">Total Technologies</div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card-dashboard stat-card">
+                <div class="stat-number">{{ technologies|dictsort:"category"|length }}</div>
+                <div class="stat-label">Categories</div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card-dashboard stat-card">
+                <div class="stat-number">
+                    {% with avg=technologies|map:"proficiency"|join:","|split:"," %}
+                        {{ avg|default:"0" }}
+                    {% endwith %}
+                </div>
+                <div class="stat-label">Avg Proficiency</div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card-dashboard stat-card">
+                <div class="stat-number">{{ backend_count }}</div>
+                <div class="stat-label">Backend Tech</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technologies Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">All Technologies</h5>
+                    <div class="d-flex">
+                        <input type="text" class="form-control form-control-sm me-2" placeholder="Search technologies..." id="searchInput">
+                        <select class="form-select form-select-sm" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            {% for value, label in categories %}
+                            <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dashboard table-hover mb-0" id="technologiesTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;">#</th>
+                                    <th>Name</th>
+                                    <th>Icon</th>
+                                    <th>Category</th>
+                                    <th>Proficiency</th>
+                                    <th>Order</th>
+                                    <th style="width: 120px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for tech in technologies %}
+                                <tr data-category="{{ tech.category }}">
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="tech-icon rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" 
+                                                 style="width: 36px; height: 36px;">
+                                                <i class="fab fa-{{ tech.icon|lower }}"></i>
+                                            </div>
+                                            <div>
+                                                <strong>{{ tech.name }}</strong>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <code>{{ tech.icon }}</code>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-secondary">
+                                            {{ tech.get_category_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="proficiency-level me-2">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= tech.proficiency %}
+                                                    <i class="fas fa-circle text-primary" style="font-size: 0.7rem;"></i>
+                                                    {% else %}
+                                                    <i class="far fa-circle text-muted" style="font-size: 0.7rem;"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <small>{{ tech.proficiency }}/5</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-light text-dark">{{ tech.order }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'dashboard-technology-edit' tech.pk %}" class="btn btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="{% url 'dashboard-technology-delete' tech.pk %}" class="btn btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center py-4">
+                                        <i class="fas fa-cogs fa-3x text-muted mb-3"></i>
+                                        <p class="text-muted">No technologies found</p>
+                                        <a href="{% url 'dashboard-technology-create' %}" class="btn btn-primary">
+                                            <i class="fas fa-plus me-2"></i>Add Your First Technology
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Breakdown -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-pie me-2"></i>Category Breakdown
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for category in categories %}
+                        {% with count=technologies|selectattr:"category"|select:"equalto" category.0|length %}
+                        {% if count > 0 %}
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" 
+                                     style="width: 40px; height: 40px;">
+                                    <i class="fas fa-{% if category.0 == 'backend' %}server{% elif category.0 == 'frontend' %}code{% elif category.0 == 'database' %}database{% elif category.0 == 'cloud' %}cloud{% elif category.0 == 'mobile' %}mobile-alt{% elif category.0 == 'ai' or category.0 == 'ml' or category.0 == 'data_science' %}robot{% else %}tools{% endif %}"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">{{ category.1 }}</h6>
+                                    <small class="text-muted">{{ count }} technology{{ count|pluralize }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endwith %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Search functionality
+document.getElementById('searchInput').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const rows = document.querySelectorAll('#technologiesTable tbody tr');
+    
+    rows.forEach(row => {
+        const name = row.querySelector('td:nth-child(2) strong').textContent.toLowerCase();
+        const icon = row.querySelector('td:nth-child(3) code').textContent.toLowerCase();
+        
+        if (name.includes(searchTerm) || icon.includes(searchTerm)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+
+// Category filter
+document.getElementById('categoryFilter').addEventListener('change', function() {
+    const selectedCategory = this.value;
+    const rows = document.querySelectorAll('#technologiesTable tbody tr');
+    
+    rows.forEach(row => {
+        if (!selectedCategory || row.getAttribute('data-category') === selectedCategory) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+</script>
+
+<style>
+.tech-icon {
+    transition: transform 0.3s;
+}
+
+.tech-icon:hover {
+    transform: scale(1.1);
+}
+
+.proficiency-level {
+    display: flex;
+    gap: 3px;
+}
+
+#searchInput {
+    width: 200px;
+}
+
+#categoryFilter {
+    width: 150px;
+}
+</style>
+{% endblock %}

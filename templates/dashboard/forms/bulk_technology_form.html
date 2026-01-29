@@ -1,0 +1,127 @@
+<!-- templates/dashboard/forms/bulk_technology_form.html -->
+{% extends 'dashboard/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }} - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-upload me-2"></i>{{ title }}
+                    </h4>
+                    <a href="{% url 'dashboard-technologies' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i>Back
+                    </a>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            {{ form.technologies_data|as_crispy_field }}
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                            <div>
+                                <a href="{% url 'dashboard-technologies' %}" class="btn btn-outline-secondary me-2">
+                                    <i class="fas fa-times me-2"></i>Cancel
+                                </a>
+                                <a href="{% url 'dashboard-technology-create' %}" class="btn btn-outline-primary">
+                                    <i class="fas fa-plus me-2"></i>Add Single
+                                </a>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload me-2"></i>Bulk Upload Technologies
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Instructions Section -->
+            <div class="card-dashboard mt-4">
+                <div class="card-header border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Format Instructions & Examples
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">Format:</h6>
+                    <pre><code>Name,Icon,Category,Proficiency(1-5),Order</code></pre>
+                    
+                    <h6 class="mb-3 mt-4">Example Input:</h6>
+                    <pre><code>Django,fa-python,backend,4,1
+React,fa-react,frontend,5,2
+PostgreSQL,fa-database,database,4,3
+AWS,fa-aws,cloud,4,4
+Docker,fa-docker,devops,3,5
+TensorFlow,fa-brain,ml,3,6
+JavaScript,fa-js,programming_language,5,7
+GitHub,fa-github,tool,5,8</code></pre>
+                    
+                    <h6 class="mb-3 mt-4">Available Categories:</h6>
+                    <div class="row">
+                        {% for category in form.fields.category.choices %}
+                        {% if category.0 %}
+                        <div class="col-md-3 col-6 mb-2">
+                            <code>{{ category.0 }}</code>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    
+                    <h6 class="mb-3 mt-4">Icon Examples:</h6>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <ul class="mb-0">
+                                <li><code>fa-python</code> - Python</li>
+                                <li><code>fa-react</code> - React</li>
+                                <li><code>fa-vuejs</code> - Vue.js</li>
+                                <li><code>fa-angular</code> - Angular</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <ul class="mb-0">
+                                <li><code>fa-aws</code> - AWS</li>
+                                <li><code>fa-docker</code> - Docker</li>
+                                <li><code>fa-kubernetes</code> - Kubernetes</li>
+                                <li><code>fa-git</code> - Git</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <ul class="mb-0">
+                                <li><code>fa-database</code> - Databases</li>
+                                <li><code>fa-server</code> - Servers</li>
+                                <li><code>fa-mobile</code> - Mobile</li>
+                                <li><code>fa-cloud</code> - Cloud</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+pre {
+    background: var(--bg-tertiary);
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    margin: 0;
+}
+
+code {
+    background: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+</style>
+{% endblock %}

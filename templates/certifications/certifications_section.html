@@ -1,0 +1,163 @@
+<!-- templates/certifications/certifications_section.html -->
+{% load static %}
+
+<!-- Certifications Section -->
+<section id="certifications" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Certifications</h2>
+        
+        <div class="row g-4">
+            {% for cert in certifications %}
+            <div class="col-md-6 col-lg-4">
+                <div class="certification-card card h-100">
+                    <div class="card-body">
+                        <!-- Certification Header -->
+                        <div class="d-flex align-items-start mb-3">
+                            {% if cert.issuer_logo %}
+                            <div class="cert-logo me-3">
+                                <img src="{{ cert.issuer_logo.url }}" alt="{{ cert.get_issuer_display }}" 
+                                     style="width: 50px; height: 50px; object-fit: contain;">
+                            </div>
+                            {% else %}
+                            <div class="cert-logo me-3">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" 
+                                     style="width: 50px; height: 50px;">
+                                    <i class="fas fa-certificate fa-lg"></i>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="flex-grow-1">
+                                <h4 class="h5 mb-1">{{ cert.title }}</h4>
+                                <p class="text-primary mb-0 small fw-bold">{{ cert.get_issuer_display }}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Certification Level Badge -->
+                        <div class="mb-3">
+                            <span class="badge bg-{% if cert.level == 'beginner' %}info{% elif cert.level == 'intermediate' %}primary{% elif cert.level == 'advanced' %}warning{% else %}danger{% endif %}">
+                                {{ cert.get_level_display }}
+                            </span>
+                            <span class="badge bg-{% if cert.status == 'valid' %}success{% else %}secondary{% endif %} ms-2">
+                                {% if cert.status == 'valid' %}
+                                Valid
+                                {% else %}
+                                Expired
+                                {% endif %}
+                            </span>
+                        </div>
+                        
+                        <!-- Certification Details -->
+                        <div class="mb-3">
+                            <div class="row">
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Issued</small>
+                                    <strong>{{ cert.issue_date|date:"M Y" }}</strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">
+                                        {% if cert.does_not_expire %}
+                                        Expires
+                                        {% else %}
+                                        Expiry
+                                        {% endif %}
+                                    </small>
+                                    <strong>
+                                        {% if cert.does_not_expire %}
+                                        Never
+                                        {% elif cert.expiration_date %}
+                                        {{ cert.expiration_date|date:"M Y" }}
+                                        {% else %}
+                                        N/A
+                                        {% endif %}
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Description -->
+                        {% if cert.description %}
+                        <p class="small text-muted mb-3">{{ cert.description|truncatechars:120 }}</p>
+                        {% endif %}
+                        
+                        <!-- Skills -->
+                        {% if cert.skills_list %}
+                        <div class="mb-3">
+                            <small class="text-muted d-block mb-2">Skills:</small>
+                            <div class="d-flex flex-wrap gap-1">
+                                {% for skill in cert.skills_list|slice:":3" %}
+                                <span class="badge bg-light text-dark small">{{ skill }}</span>
+                                {% endfor %}
+                                {% if cert.skills_list|length > 3 %}
+                                <span class="badge bg-light text-dark small">+{{ cert.skills_list|length|add:"-3" }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Actions -->
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                            {% if cert.credential_url %}
+                            <a href="{{ cert.credential_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-external-link-alt me-1"></i>Verify
+                            </a>
+                            {% else %}
+                            <span class="small text-muted">No verification link</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-certificate fa-4x text-muted mb-4"></i>
+                <h3 class="h4 text-muted">No Certifications Added Yet</h3>
+                <p class="text-muted">Certifications will be displayed here.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- View All Button -->
+        {% if certifications %}
+        <div class="text-center mt-5">
+            <a href="{% url 'certification-list' %}" class="btn btn-outline-primary">
+                <i class="fas fa-certificate me-2"></i>View All Certifications
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+.certification-card {
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.certification-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.cert-logo img {
+    transition: transform 0.3s ease;
+}
+
+.cert-logo:hover img {
+    transform: scale(1.1);
+}
+
+.certification-card .badge {
+    font-size: 0.75rem;
+}
+
+.certification-card code {
+    background: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+</style>

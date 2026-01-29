@@ -1,0 +1,103 @@
+<!-- templates/dashboard/certifications.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Certifications - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-2">Manage Certifications</h1>
+                    <p class="text-muted mb-0">Manage all certifications</p>
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Add Certification
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certifications Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom">
+                    <h5 class="mb-0">All Certifications</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dashboard table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Issuer</th>
+                                    <th>Issue Date</th>
+                                    <th>Level</th>
+                                    <th>Status</th>
+                                    <th style="width: 100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cert in certifications %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ cert.title }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ cert.description|truncatechars:50 }}</small>
+                                    </td>
+                                    <td>
+                                        <strong>{{ cert.get_issuer_display }}</strong>
+                                    </td>
+                                    <td>
+                                        <small>{{ cert.issue_date|date:"M Y" }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-{% if cert.level == 'beginner' %}info{% elif cert.level == 'intermediate' %}primary{% elif cert.level == 'advanced' %}warning{% else %}danger{% endif %}">
+                                            {{ cert.get_level_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-{% if cert.status == 'valid' %}success{% else %}secondary{% endif %}">
+                                            {% if cert.status == 'valid' %}
+                                            Valid
+                                            {% else %}
+                                            Expired
+                                            {% endif %}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="#" class="btn btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">
+                                        <i class="fas fa-certificate fa-3x text-muted mb-3"></i>
+                                        <p class="text-muted">No certifications found</p>
+                                        <a href="#" class="btn btn-primary">
+                                            <i class="fas fa-plus me-2"></i>Add Your First Certification
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,378 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Me - PerfectPearl{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* About Page Specific Styles */
+    .profile-section {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .profile-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 400px;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        opacity: 0.1;
+        z-index: 0;
+    }
+
+    .profile-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .profile-image-wrapper {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        margin: 0 auto;
+    }
+
+    .profile-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid var(--primary-color);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .profile-details {
+        background: var(--bg-secondary);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border-color);
+    }
+
+    .expertise-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .expertise-card {
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .expertise-card:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .expertise-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .tech-chip {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+    }
+
+    .tech-chip:hover {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin: 3rem 0;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .quote-section {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: white;
+        padding: 3rem;
+        border-radius: 20px;
+        margin: 3rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quote-section::before {
+        content: '"';
+        position: absolute;
+        top: -30px;
+        left: 20px;
+        font-size: 8rem;
+        color: rgba(255, 255, 255, 0.1);
+        font-family: serif;
+    }
+
+    .quote-text {
+        font-size: 1.5rem;
+        font-style: italic;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .quote-author {
+        font-weight: 600;
+        text-align: right;
+    }
+
+    @media (max-width: 768px) {
+        .profile-image-wrapper {
+            width: 250px;
+            height: 250px;
+        }
+
+        .profile-details {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .quote-section {
+            padding: 2rem;
+        }
+
+        .quote-text {
+            font-size: 1.25rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section profile-section">
+    <div class="profile-bg"></div>
+    <div class="container profile-content">
+        <div class="row align-items-center">
+            <div class="col-lg-4 mb-5 mb-lg-0">
+                <div class="profile-image-wrapper animate-fade-in-up">
+                    <img src="{% static 'images/profile.jpg' %}" alt="PerfectPearl" class="profile-image" 
+                         onerror="this.src='https://ui-avatars.com/api/?name=PerfectPearl&background=10b981&color=fff&size=300'">
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="profile-details animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <h1 class="display-4 fw-bold mb-3">Full Stack Engineer</h1>
+                    <p class="lead text-muted mb-4">
+                        Specializing in distributed systems, fintech, and complete application development
+                    </p>
+                    
+                    <div class="mb-4">
+                        <h3 class="h4 mb-3">Fullstack Engineer & Instructor</h3>
+                        <p class="mb-0">
+                            I develop complete applications with a strong focus on scalable backend systems 
+                            (Node.js, TypeScript, NestJS, Python, Django, FastAPI) and modern frontend technologies 
+                            (React, Next.js, TypeScript, Vue.js). My expertise bridges distributed systems, 
+                            fintech integrations, and responsive UI development, creating end-to-end solutions 
+                            that perform at scale while providing seamless user experiences.
+                        </p>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <div class="stat-number">{{ total_projects|default:"17" }}</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">3+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Certifications</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-envelope me-2"></i>Contact Me
+                        </a>
+                        <a href="{% url 'project-list' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-code me-2"></i>View Projects
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Expertise Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Areas of Expertise</h2>
+        
+        <div class="expertise-grid">
+            <!-- Backend Development -->
+            <div class="expertise-card">
+                <div class="expertise-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h4 class="h5 mb-3">Backend Development</h4>
+                <p class="text-muted mb-3">
+                    Building scalable APIs, microservices, and distributed systems with industry best practices.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-chip">Node.js</span>
+                    <span class="tech-chip">TypeScript</span>
+                    <span class="tech-chip">NestJS</span>
+                    <span class="tech-chip">Python</span>
+                    <span class="tech-chip">Django</span>
+                    <span class="tech-chip">FastAPI</span>
+                </div>
+            </div>
+
+            <!-- Frontend Development -->
+            <div class="expertise-card">
+                <div class="expertise-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h4 class="h5 mb-3">Frontend Development</h4>
+                <p class="text-muted mb-3">
+                    Creating responsive, performant web applications with modern frameworks and tools.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-chip">React</span>
+                    <span class="tech-chip">Next.js</span>
+                    <span class="tech-chip">TypeScript</span>
+                    <span class="tech-chip">Vue.js</span>
+                    <span class="tech-chip">Tailwind CSS</span>
+                </div>
+            </div>
+
+            <!-- Fintech & Payments -->
+            <div class="expertise-card">
+                <div class="expertise-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h4 class="h5 mb-3">Fintech & Payments</h4>
+                <p class="text-muted mb-3">
+                    Implementing secure payment gateways, wallet systems, and financial transaction processing.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-chip">Paystack</span>
+                    <span class="tech-chip">Stripe</span>
+                    <span class="tech-chip">Wallet Systems</span>
+                    <span class="tech-chip">Security</span>
+                </div>
+            </div>
+
+            <!-- DevOps & Cloud -->
+            <div class="expertise-card">
+                <div class="expertise-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <h4 class="h5 mb-3">DevOps & Cloud</h4>
+                <p class="text-muted mb-3">
+                    Deploying, monitoring, and scaling applications using modern DevOps practices and cloud platforms.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-chip">Docker</span>
+                    <span class="tech-chip">AWS</span>
+                    <span class="tech-chip">CI/CD</span>
+                    <span class="tech-chip">Kubernetes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Professional Experience</h2>
+        {% include 'experiences/experience_section.html' %}
+    </div>
+</section>
+
+<!-- Certifications Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Certifications</h2>
+        {% include 'certifications/certifications_section.html' %}
+    </div>
+</section>
+
+<!-- Philosophy Quote -->
+<section class="py-5">
+    <div class="container">
+        <div class="quote-section">
+            <blockquote class="quote-text">
+                "I believe in building software that not only works but excels - scalable, maintainable, 
+                and delightful to use. Every line of code is an opportunity to solve problems and create value."
+            </blockquote>
+            <div class="quote-author">— PerfectPearl</div>
+        </div>
+    </div>
+</section>
+
+<!-- View All Button -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center">
+            <a href="{% url 'certifications' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-certificate me-2"></i>View All Certifications
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

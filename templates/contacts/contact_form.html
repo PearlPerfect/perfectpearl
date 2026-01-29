@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Me - PerfectPearl{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Left Column - Contact Info -->
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <h1 class="display-5 fw-bold mb-4">Contact Me</h1>
+            <p class="lead text-muted mb-5">
+                Get in touch for collaborations or inquiries. I'm always open to discussing new projects, 
+                creative ideas, or opportunities to be part of your visions.
+            </p>
+            
+            <div class="contact-info">
+                <!-- Email -->
+                <div class="d-flex align-items-center mb-4">
+                    <div class="contact-icon rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                        <i class="fas fa-envelope fa-lg"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1">Email</h5>
+                        <a href="mailto:imo.e.udoh@gmail.com" class="text-muted text-decoration-none">
+                            imo.e.udoh@gmail.com
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- GitHub -->
+                <div class="d-flex align-items-center mb-4">
+                    <div class="contact-icon rounded-circle bg-dark text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                        <i class="fab fa-github fa-lg"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1">GitHub</h5>
+                        <a href="https://github.com/PearlPerfect" target="_blank" class="text-muted text-decoration-none">
+                            github.com/PearlPerfect
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Portfolio -->
+                <div class="d-flex align-items-center mb-4">
+                    <div class="contact-icon rounded-circle bg-info text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                        <i class="fas fa-globe fa-lg"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1">Portfolio</h5>
+                        <a href="#" class="text-muted text-decoration-none">
+                            Visit my portfolio
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5">
+                <h5 class="mb-3">Quick Links</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'project-list' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-code me-2"></i>View Projects
+                    </a>
+                    <a href="{% url 'hng-projects' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-graduation-cap me-2"></i>HNG Projects
+                    </a>
+                    <a href="{% url 'technology-list' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-cogs me-2"></i>Technologies
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column - Contact Form -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4">Send a Message</h3>
+                    
+                    {% if messages %}
+                    <div class="mb-4">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Name Field -->
+                        <div class="mb-3">
+                            <label for="{{ form.name.id_for_label }}" class="form-label">
+                                <strong>Name *</strong>
+                            </label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.name.errors %}
+                                {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Email Field -->
+                        <div class="mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                <strong>Email *</strong>
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.email.errors %}
+                                {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Subject Field -->
+                        <div class="mb-3">
+                            <label for="{{ form.subject.id_for_label }}" class="form-label">
+                                <strong>Subject *</strong>
+                            </label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.subject.errors %}
+                                {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Message Field -->
+                        <div class="mb-4">
+                            <label for="{{ form.message.id_for_label }}" class="form-label">
+                                <strong>Message *</strong>
+                            </label>
+                            {{ form.message }}
+                            {% if form.message.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.message.errors %}
+                                {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.contact-icon {
+    transition: transform 0.3s;
+}
+.contact-icon:hover {
+    transform: scale(1.1);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.card {
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.card-title {
+    color: var(--text-primary);
+}
+
+.form-label {
+    color: var(--text-primary);
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Add Bootstrap validation classes
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const inputs = form.querySelectorAll('.form-control');
+    
+    inputs.forEach(input => {
+        input.classList.add('form-control');
+        
+        // Add validation on blur
+        input.addEventListener('blur', function() {
+            if (!this.value.trim()) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            }
+        });
+        
+        // Remove validation on input
+        input.addEventListener('input', function() {
+            if (this.value.trim()) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

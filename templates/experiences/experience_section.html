@@ -1,0 +1,273 @@
+<!-- templates/experiences/experience_section.html -->
+{% load static %}
+
+<!-- Experience Section -->
+<section id="experience" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Professional Experience</h2>
+        
+        <!-- Experience Timeline -->
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="timeline">
+                    {% for exp in experiences %}
+                    <div class="timeline-item animate-fade-in-up" style="animation-delay: {{ forloop.counter0|add:0.1 }}s">
+                        <div class="timeline-date">
+                            <span class="badge bg-primary">
+                                {{ exp.start_date|date:"M Y" }} - 
+                                {% if exp.currently_working %}
+                                Present
+                                {% else %}
+                                {{ exp.end_date|date:"M Y" }}
+                                {% endif %}
+                            </span>
+                            <small class="text-muted d-block mt-1">{{ exp.duration }}</small>
+                        </div>
+                        
+                        <div class="timeline-content">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start mb-3">
+                                        {% if exp.company_logo %}
+                                        <div class="company-logo me-3">
+                                            <img src="{{ exp.company_logo.url }}" alt="{{ exp.company }}" 
+                                                 class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover;">
+                                        </div>
+                                        {% else %}
+                                        <div class="company-logo me-3">
+                                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" 
+                                                 style="width: 60px; height: 60px;">
+                                                <i class="fas fa-building fa-lg"></i>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        <div class="flex-grow-1">
+                                            <h4 class="h5 mb-1">{{ exp.title }}</h4>
+                                            <h5 class="h6 text-primary mb-2">{{ exp.company }}</h5>
+                                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                                <span class="badge bg-secondary">{{ exp.get_role_type_display }}</span>
+                                                {% if exp.location %}
+                                                <span class="badge bg-light text-dark">
+                                                    <i class="fas fa-map-marker-alt me-1"></i>{{ exp.location }}
+                                                </span>
+                                                {% endif %}
+                                                <span class="badge bg-light text-dark">{{ exp.get_company_category_display }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="mb-4">{{ exp.description }}</p>
+                                    
+                                    <!-- Responsibilities -->
+                                    {% if exp.responsibilities_list %}
+                                    <div class="mb-4">
+                                        <h6 class="h6 mb-3 text-primary">Key Responsibilities:</h6>
+                                        <ul class="list-unstyled">
+                                            {% for resp in exp.responsibilities_list %}
+                                            <li class="mb-2">
+                                                <i class="fas fa-check-circle text-success me-2"></i>
+                                                {{ resp }}
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    <!-- Achievements -->
+                                    {% if exp.achievements_list %}
+                                    <div class="mb-4">
+                                        <h6 class="h6 mb-3 text-primary">Key Achievements:</h6>
+                                        <ul class="list-unstyled">
+                                            {% for achievement in exp.achievements_list %}
+                                            <li class="mb-2">
+                                                <i class="fas fa-trophy text-warning me-2"></i>
+                                                {{ achievement }}
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    <!-- Technologies Used -->
+                                    {% if exp.technologies_list %}
+                                    <div class="mb-4">
+                                        <h6 class="h6 mb-3 text-primary">Technologies Used:</h6>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            {% for tech in exp.technologies_list %}
+                                            <span class="badge bg-light text-dark border">
+                                                <i class="fas fa-code me-1"></i>{{ tech }}
+                                            </span>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    <!-- Admin Actions -->
+                                    {% if user.is_staff %}
+                                    <div class="mt-4 pt-3 border-top">
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'experience_update' exp.pk %}" class="btn btn-outline-primary">
+                                                <i class="fas fa-edit me-1"></i>Edit
+                                            </a>
+                                            <a href="{% url 'experience_delete' exp.pk %}" class="btn btn-outline-danger">
+                                                <i class="fas fa-trash me-1"></i>Delete
+                                            </a>
+                                            <button class="btn btn-outline-secondary toggle-active" data-id="{{ exp.pk }}">
+                                                {% if exp.is_active %}
+                                                <i class="fas fa-eye-slash me-1"></i>Hide
+                                                {% else %}
+                                                <i class="fas fa-eye me-1"></i>Show
+                                                {% endif %}
+                                            </button>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-briefcase fa-4x text-muted mb-4"></i>
+                        <h3 class="h4 text-muted">No Experience Added Yet</h3>
+                        <p class="text-muted">Professional experiences will be displayed here.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Experience Button (Admin Only) -->
+        {% if user.is_staff %}
+        <div class="text-center mt-5">
+            <a href="{% url 'experience_create' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Add New Experience
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+/* Timeline Styles */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    border: 3px solid var(--bg-secondary);
+    z-index: 1;
+}
+
+.timeline-date {
+    position: absolute;
+    left: -160px;
+    top: 0;
+    width: 120px;
+    text-align: right;
+}
+
+.timeline-content {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.company-logo img {
+    transition: transform 0.3s ease;
+}
+
+.company-logo:hover img {
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .timeline {
+        padding-left: 0;
+    }
+    
+    .timeline::before {
+        left: 20px;
+    }
+    
+    .timeline-item::before {
+        left: 11px;
+    }
+    
+    .timeline-date {
+        position: relative;
+        left: 0;
+        width: auto;
+        text-align: left;
+        margin-bottom: 15px;
+    }
+    
+    .timeline-content {
+        margin-left: 40px;
+    }
+}
+</style>
+
+{% if user.is_staff %}
+<script>
+// AJAX toggle active/inactive
+document.querySelectorAll('.toggle-active').forEach(button => {
+    button.addEventListener('click', function() {
+        const experienceId = this.dataset.id;
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        
+        fetch(`/experiences/${experienceId}/toggle/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrfToken,
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                if (data.is_active) {
+                    this.innerHTML = '<i class="fas fa-eye-slash me-1"></i>Hide';
+                } else {
+                    this.innerHTML = '<i class="fas fa-eye me-1"></i>Show';
+                }
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    });
+});
+</script>
+{% endif %}

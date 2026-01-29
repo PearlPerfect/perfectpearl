@@ -1,0 +1,285 @@
+<!-- templates/dashboard/index.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Dashboard - PerfectPearl{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-2">Welcome back, {{ user.username }}!</h1>
+                    <p class="text-muted mb-0">Here's what's happening with your portfolio.</p>
+                </div>
+                <div class="text-end">
+                    <small class="text-muted">Last login: {{ user.last_login|date:"F d, Y H:i" }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card-dashboard stat-card">
+                <div class="stat-number">{{ stats.total_projects }}</div>
+                <div class="stat-label">Total Projects</div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-code me-1"></i>
+                        <a href="{% url 'dashboard-projects' %}" class="text-decoration-none">Manage</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card-dashboard stat-card">
+                <div class="stat-number">{{ stats.total_technologies }}</div>
+                <div class="stat-label">Technologies</div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-cogs me-1"></i>
+                        <a href="{% url 'dashboard-technologies' %}" class="text-decoration-none">Manage</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card-dashboard stat-card">
+                <div class="stat-number">{{ stats.total_experiences }}</div>
+                <div class="stat-label">Experiences</div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-briefcase me-1"></i>
+                        <a href="{% url 'dashboard-experiences' %}" class="text-decoration-none">Manage</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card-dashboard stat-card">
+                <div class="stat-number">{{ stats.total_certifications }}</div>
+                <div class="stat-label">Certifications</div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-certificate me-1"></i>
+                        <a href="{% url 'dashboard-certifications' %}" class="text-decoration-none">Manage</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Projects -->
+        <div class="col-lg-6 mb-4">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-code me-2"></i>Recent Projects
+                    </h5>
+                    <a href="{% url 'dashboard-projects' %}" class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if recent_projects %}
+                    <div class="table-responsive">
+                        <table class="table table-dashboard table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Status</th>
+                                    <th>Type</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for project in recent_projects %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ project.title }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ project.description|truncatechars:50 }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-{% if project.status == 'completed' %}success{% elif project.status == 'in-progress' %}warning{% else %}info{% endif %}">
+                                            {{ project.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <small>{{ project.get_type_display }}</small>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'project-detail' project.slug %}" class="btn btn-outline-secondary" target="_blank">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="#" class="btn btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No projects yet</p>
+                        <a href="#" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus me-1"></i>Add First Project
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Technologies -->
+        <div class="col-lg-6 mb-4">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cogs me-2"></i>Recent Technologies
+                    </h5>
+                    <a href="{% url 'dashboard-technologies' %}" class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if recent_technologies %}
+                    <div class="table-responsive">
+                        <table class="table table-dashboard table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Proficiency</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for tech in recent_technologies %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="tech-icon rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" 
+                                                 style="width: 30px; height: 30px;">
+                                                <i class="fab fa-{{ tech.icon|lower }}"></i>
+                                            </div>
+                                            <strong>{{ tech.name }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-dashboard bg-secondary">
+                                            {{ tech.get_category_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="proficiency-level me-2">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= tech.proficiency %}
+                                                    <i class="fas fa-circle text-primary" style="font-size: 0.6rem;"></i>
+                                                    {% else %}
+                                                    <i class="far fa-circle text-muted" style="font-size: 0.6rem;"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <small>{{ tech.proficiency }}/5</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'dashboard-technology-edit' tech.pk %}" class="btn btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="{% url 'dashboard-technology-delete' tech.pk %}" class="btn btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-cogs fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No technologies yet</p>
+                        <a href="{% url 'dashboard-technology-create' %}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus me-1"></i>Add Technology
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <a href="{% url 'dashboard-technology-create' %}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-plus me-2"></i>Add Technology
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="{% url 'dashboard-technology-bulk' %}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-upload me-2"></i>Bulk Add Tech
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="#" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-plus me-2"></i>Add Project
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/admin/" class="btn btn-outline-secondary w-100" target="_blank">
+                                <i class="fas fa-user-shield me-2"></i>Django Admin
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.proficiency-level {
+    display: flex;
+    gap: 2px;
+}
+
+.tech-icon {
+    transition: transform 0.3s;
+}
+
+.tech-icon:hover {
+    transform: scale(1.1);
+}
+
+.btn {
+    font-weight: 500;
+}
+</style>
+{% endblock %}

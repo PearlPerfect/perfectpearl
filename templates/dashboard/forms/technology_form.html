@@ -1,0 +1,145 @@
+<!-- templates/dashboard/forms/technology_form.html -->
+{% extends 'dashboard/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }} - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card-dashboard">
+                <div class="card-header border-bottom d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-{% if technology %}edit{% else %}plus{% endif %} me-2"></i>{{ title }}
+                    </h4>
+                    <a href="{% url 'dashboard-technologies' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i>Back
+                    </a>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.name|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.icon|as_crispy_field }}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.category|as_crispy_field }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form.proficiency|as_crispy_field }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form.order|as_crispy_field }}
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                            <a href="{% url 'dashboard-technologies' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>
+                                {% if technology %}Update{% else %}Create{% endif %} Technology
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="card-dashboard mt-4">
+                <div class="card-header border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Help & Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">Category Options:</h6>
+                    <div class="row">
+                        {% for category in form.fields.category.choices %}
+                        {% if category.0 %}
+                        <div class="col-md-4 col-6 mb-2">
+                            <code>{{ category.0 }}</code> - {{ category.1 }}
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    
+                    <hr class="my-3">
+                    
+                    <h6 class="mb-3">Icon Examples (Font Awesome):</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="mb-0">
+                                <li><code>fa-python</code> - Python</li>
+                                <li><code>fa-react</code> - React</li>
+                                <li><code>fa-aws</code> - AWS</li>
+                                <li><code>fa-database</code> - Databases</li>
+                                <li><code>fa-docker</code> - Docker</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="mb-0">
+                                <li><code>fa-js</code> - JavaScript</li>
+                                <li><code>fa-github</code> - GitHub</li>
+                                <li><code>fa-node-js</code> - Node.js</li>
+                                <li><code>fa-java</code> - Java</li>
+                                <li><code>fa-php</code> - PHP</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-3">
+                    
+                    <h6 class="mb-2">Proficiency Scale:</h6>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="proficiency-level me-3">
+                            {% for i in "12345" %}
+                            <i class="fas fa-circle text-primary" style="font-size: 0.8rem;"></i>
+                            {% endfor %}
+                        </div>
+                        <small>5/5 - Expert</small>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <small class="text-muted">1/5 - Beginner</small>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">2/5 - Basic</small>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">3/5 - Intermediate</small>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">4/5 - Advanced</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.proficiency-level {
+    display: flex;
+    gap: 3px;
+}
+
+code {
+    background: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+</style>
+{% endblock %}

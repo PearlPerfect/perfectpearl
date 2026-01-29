@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}HNG Projects - PerfectPearl{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="display-4 fw-bold mb-3">HNG Internship Projects</h1>
+            <p class="lead text-muted">
+                A showcase of projects completed during the HNG internship, organized by stages.
+                Each project demonstrates progressive learning and skill development.
+            </p>
+        </div>
+    </div>
+
+    <!-- HNG Projects Grid -->
+    {% if projects %}
+    <div class="row g-4">
+        {% for project in projects %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                {% if project.image_url %}
+                <img src="{{ project.image_url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <div class="text-center">
+                        <i class="fas fa-code fa-3x text-white mb-2"></i>
+                        <p class="text-white mb-0">Stage {{ project.stage }}</p>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="card-body">
+                    <!-- Stage Badge -->
+                    <div class="mb-3">
+                        <span class="badge bg-primary px-3 py-2">
+                            <i class="fas fa-layer-group me-1"></i> Stage {{ project.stage }}
+                        </span>
+                    </div>
+                    
+                    <!-- Project Title -->
+                    <h3 class="card-title h5 mb-3">{{ project.title }}</h3>
+                    
+                    <!-- Project Description -->
+                    <p class="card-text text-muted mb-3">{{ project.description|truncatechars:120 }}</p>
+                    
+                    <!-- Technologies -->
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">Technologies:</small>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for tech in project.technologies|slice:":4" %}
+                            <span class="badge bg-light text-dark">{{ tech }}</span>
+                            {% endfor %}
+                            {% if project.technologies|length > 4 %}
+                            <span class="badge bg-secondary">+{{ project.technologies|length|add:"-4" }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Project Details -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <small class="text-muted d-block">Complexity:</small>
+                            <span class="badge bg-{{ project.complexity }}">
+                                {{ project.get_complexity_display }}
+                            </span>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">Status:</small>
+                            <span class="badge bg-{% if project.status == 'completed' %}success{% elif project.status == 'in-progress' %}warning{% else %}secondary{% endif %}">
+                                {{ project.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            {% if project.github_url %}
+                            <a href="{{ project.github_url }}" target="_blank" class="btn btn-sm btn-outline-dark me-2">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            {% endif %}
+                            {% if project.live_demo_url %}
+                            <a href="{{ project.live_demo_url }}" target="_blank" class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'project-detail' project.slug %}" class="btn btn-sm btn-primary">
+                            View Details <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-folder-open fa-4x text-muted mb-4"></i>
+        <h3 class="h4 text-muted">No HNG Projects Found</h3>
+        <p class="text-muted">Check back later for HNG internship projects.</p>
+        <a href="{% url 'project-list' %}" class="btn btn-primary mt-3">
+            View All Projects
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Back to All Projects -->
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <a href="{% url 'project-list' %}" class="btn btn-outline-primary">
+                <i class="fas fa-arrow-left me-2"></i> Back to All Projects
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.badge {
+    font-weight: 500;
+}
+
+.btn-outline-dark {
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+</style>
+{% endblock %}
